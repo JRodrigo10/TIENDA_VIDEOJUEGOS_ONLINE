@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Iniciar sesión</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700&family=Rajdhani:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="login.css">
+</head>
+
+<body>
+    <div class="login-wrapper">
+        <div class="login-card">
+            <div class="brand">
+                <div class="logo">🎮</div>
+                <div class="brand-text">
+                    <h1>Tienda Gamer</h1>
+                    <span>Panel administrativo</span>
+                </div>
+                <button class="locale">🌐</button>
+            </div>
+
+            <div class="tabs">
+                <button class="tab active">Contraseña</button>
+                <button class="tab" disabled>WebAuthn</button>
+            </div>
+
+            <form id="loginForm" class="login-form">
+                <div class="input-group">
+                    <label for="usuario">Usuario, correo o teléfono</label>
+                    <div class="input-wrapper">
+                        <span class="icon">👤</span>
+                        <input type="text" id="usuario" placeholder="Ingresa tu usuario" required>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label for="password">Contraseña</label>
+                    <div class="input-wrapper">
+                        <span class="icon">🔒</span>
+                        <input type="password" id="password" placeholder="Ingresa tu contraseña" required>
+                        <button type="button" class="toggle-password" aria-label="Mostrar contraseña">👁️</button>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <label class="checkbox">
+                        <input type="checkbox" id="autoSign" checked>
+                        <span>Recordarme</span>
+                    </label>
+                    <a href="#" class="link">¿Olvidaste tu contraseña?</a>
+                </div>
+
+                <div id="loginError" class="error-message" aria-live="polite"></div>
+
+                <button type="submit" class="btn-primary">Iniciar sesión</button>
+            </form>
+
+            <a href="/" class="btn-back centered">⬅ Atrás</a>
+
+            <p class="signup">¿No tienes cuenta? <a href="#">Regístrate ahora</a></p>
+
+            <div class="providers">
+                <button class="provider google">
+                    <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" alt="Google">
+                </button>
+                <button class="provider github">
+                    <img src="https://github.githubassets.com/images/modules/logos_page/GitHub-Mark.png" alt="GitHub">
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="login.js"></script>
+</body>
+
+</html>

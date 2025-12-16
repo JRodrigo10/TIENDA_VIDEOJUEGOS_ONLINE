@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel - Tienda Videojuegos</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700&family=Rajdhani:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="estilos.css">
+</head>
+
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-left">
+            <h1>TIENDA ONLINE THE GAME CENTER STRICK 🎮🔥👾</h1>
+            <p>Admin Videojuegos</p>
+        </div>
+        <div class="header-center">
+            <span class="icon">☁</span>
+            <span class="icon">⛶</span>
+            <span class="icon">👤</span>
+        </div>
+        <div class="header-right">
+            <span id="userModeText">Modo Administrador</span>
+            <span class="role" id="userRoleBadge">Admin</span>
+        </div>
+    </header>
+
+    <div class="container">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <h2>VISTA TIENDA THE GAME CENTER STRICK 🎮🔥</h2>
+                <p>Panel de Administrador</p>
+                <p class="by">Servidor Online 2025</p>
+                <button class="close-sidebar" onclick="toggleSidebar()">✕</button>
+            </div>
+            <nav class="sidebar-nav">
+                <div class="nav-section expanded" id="section-personal">
+                    <div class="nav-header" onclick="toggleSection('customer')">
+                        <span>PERSONAL</span>
+                        <span class="arrow">▼</span>
+                    </div>
+                    <div class="nav-items" id="customer">
+                        <a href="#" onclick="loadTable('personas'); return false;" class="nav-item">
+                            <span>👤</span> Personas
+                        </a>
+                        <a href="#" onclick="loadTable('usuarios'); return false;" class="nav-item">
+                            <span>👥</span> Usuarios
+                        </a>
+                        <a href="#" onclick="loadTable('clientes'); return false;" class="nav-item">
+                            <span>🛒</span> Clientes
+                        </a>
+                    </div>
+                </div>
+                <div class="nav-section">
+                    <div class="nav-header" onclick="toggleSection('inventory')">
+                        <span>INVENTARIO</span>
+                        <span class="arrow">▼</span>
+                    </div>
+                    <div class="nav-items" id="inventory">
+                        <a href="#" onclick="loadTable('categorias'); return false;" class="nav-item">
+                            <span>📁</span> Categorías
+                        </a>
+                        <a href="#" onclick="loadTable('videojuegos'); return false;" class="nav-item">
+                            <span>🎮</span> Videojuegos
+                        </a>
+                    </div>
+                </div>
+                <div class="nav-section">
+                    <div class="nav-header" onclick="toggleSection('business')">
+                        <span>DETALLES DE VENTA</span>
+                        <span class="arrow">▼</span>
+                    </div>
+                    <div class="nav-items" id="business">
+                        <a href="#" onclick="loadTable('pedidos'); return false;" class="nav-item">
+                            <span>📦</span> Pedidos
+                        </a>
+                        <a href="#" onclick="loadTable('detalle_pedido'); return false;" class="nav-item">
+                            <span>📋</span> Detalle Pedido
+                        </a>
+                        <a href="#" onclick="loadTable('pagos'); return false;" class="nav-item">
+                            <span>💳</span> Pagos
+                        </a>
+                    </div>
+                </div>
+            </nav>
+            <div class="sidebar-footer">
+                <button onclick="logout()" class="btn-logout">
+                    <span>🚪</span> CERRAR SESIÓN
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Breadcrumbs -->
+            <div class="breadcrumbs">
+                <span>🏠</span>
+                <span id="breadcrumb">/ Personas</span>
+            </div>
+
+            <!-- Action Bar -->
+            <div class="action-bar">
+                <button class="btn btn-user" onclick="window.location.href='login.html'">
+                    <span>👥</span> Modo usuario
+                </button>
+                <button class="btn btn-primary" onclick="openAddModal()">
+                    <span>+</span> AGREGAR
+                </button>
+                <button class="btn btn-secondary">
+                    <span>↑</span> EXPORT <span>▼</span>
+                </button>
+                <input type="text" id="searchInput" class="search-input" placeholder="Search..."
+                    onkeyup="handleSearch()">
+                <select id="resultsPerPage" class="results-select" onchange="loadTable(currentTable)">
+                    <option value="10">10</option>
+                    <option value="25">25</option>
+                    <option value="50">50</option>
+                    <option value="100">100</option>
+                </select>
+            </div>
+
+            <!-- Table -->
+            <div class="table-container">
+                <table class="data-table">
+                    <thead id="tableHead"></thead>
+                    <tbody id="tableBody"></tbody>
+                </table>
+            </div>
+
+            <!-- Pagination -->
+            <div class="pagination">
+                <div class="pagination-info">
+                    <span id="paginationInfo">Results 1 to 10 of 0</span>
+                </div>
+                <div class="pagination-controls">
+                    <button onclick="changePage(1)">«</button>
+                    <button onclick="changePage(-1)">‹</button>
+                    <div id="pageNumbers"></div>
+                    <button onclick="changePage(1)">›</button>
+                    <button onclick="changePage(999)">»</button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modal Add/Edit -->
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalTitle">Agregar Nuevo</h2>
+                <button class="close-modal" onclick="closeModal()">✕</button>
+            </div>
+            <div class="modal-body" id="modalBody">
+                <!-- Form fields will be generated here -->
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeModal()">Cancelar</button>
+                <button class="btn btn-primary" onclick="saveRecord()">Guardar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal View -->
+    <div id="viewModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Ver Detalles</h2>
+                <button class="close-modal" onclick="closeViewModal()">✕</button>
+            </div>
+            <div class="modal-body" id="viewModalBody">
+                <!-- View content will be generated here -->
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeViewModal()">Cerrar</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>

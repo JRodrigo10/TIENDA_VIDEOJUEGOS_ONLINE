@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bienvenido - The Game Center</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700&family=Rajdhani:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="login.css">
+    <style>
+        .role-selection {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .role-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(0, 243, 255, 0.2);
+            border-radius: 12px;
+            color: #fff;
+            text-decoration: none;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 16px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .role-btn:hover {
+            background: rgba(0, 243, 255, 0.1);
+            border-color: #00f3ff;
+            transform: translateY(-5px);
+            box-shadow: 0 0 20px rgba(0, 243, 255, 0.3);
+        }
+
+        .role-btn.admin:hover {
+            border-color: #bc13fe;
+            background: rgba(188, 19, 254, 0.1);
+            box-shadow: 0 0 20px rgba(188, 19, 254, 0.3);
+        }
+
+        .icon-large {
+            font-size: 24px;
+        }
+
+        .welcome-text {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #8b9bb4;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="login-wrapper">
+        <div class="login-card">
+            <div class="brand" style="justify-content: center;">
+                <div class="logo">🎮</div>
+            </div>
+
+            <div class="brand-text" style="text-align: center; margin-bottom: 20px;">
+                <h1>The Game Center</h1>
+                <span>Selecciona tu modo de ingreso</span>
+            </div>
+
+            <div class="role-selection">
+                <button onclick="enterAsUser()" class="role-btn">
+                    <span class="icon-large">👤</span>
+                    Modo Usuario
+                </button>
+
+                <a href="/login" class="role-btn admin">
+                    <span class="icon-large">🛡️</span>
+                    Modo Administrador
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function enterAsUser() {
+            // Simular un usuario invitado
+            const guestUser = {
+                id_usuario: 0,
+                nombre_usuario: "Invitado",
+                email: "invitado@gamecenter.com",
+                nombres: "Usuario",
+                apellidos: "Invitado"
+            };
+            localStorage.setItem("usuario_logueado", JSON.stringify(guestUser));
+            window.location.href = "/admin";
+        }
+    </script>
+</body>
+
+</html>
